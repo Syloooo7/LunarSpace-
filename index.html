@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LunarSpace</title>
+  <meta name="theme-color" content="#060913" />
+  <style>
+    :root { --bg: rgba(20,29,54,.6); --br: rgba(148,180,255,.18); --ac: #7dd3fc; --pu: #a78bfa; --err: #f87171; --tx: #f1f5f9; --mu: #94a3b8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    body { background: radial-gradient(circle at 80% 10%, #172347 0%, #090d1e 45%, #05070f 100%); color: var(--tx); min-height: 100vh; padding-bottom: 90px; }
+    header { padding: 24px 20px 14px; display: flex; align-items: center; justify-content: space-between; }
+    .top { display: flex; gap: 8px; margin-bottom: 8px; }
+    .badge, .adm-btn { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid; }
+    .badge { color: var(--ac); background: rgba(125,211,252,.12); border-color: rgba(125,211,252,.25); }
+    .adm-btn { color: #e2e8f0; background: rgba(167,139,250,.2); border-color: rgba(167,139,250,.4); cursor: pointer; }
+    h1 { font-size: 28px; font-weight: 800; background: linear-gradient(135deg,#fff 30%,#93c5fd 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .sub { font-size: 12px; color: var(--mu); margin-top: 3px; }
+    .moon { width: 68px; height: 68px; border-radius: 50%; background: radial-gradient(circle at 30% 30%,#f8fafc 0%,#cbd5e1 55%,#64748b 100%); box-shadow: 0 0 24px rgba(186,230,253,.4), inset -10px -8px 16px rgba(15,23,42,.65); flex-shrink: 0; }
+    main { padding: 0 16px; max-width: 600px; margin: 0 auto; }
+    .sec { display: none; } .sec.on { display: block; }
+    .days { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 10px; }
+    .day { background: var(--bg); border: 1px solid var(--br); color: var(--mu); padding: 8px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .day.on { background: rgba(56,189,248,.25); border-color: var(--ac); color: #fff; }
+    .card { background: var(--bg); border: 1px solid var(--br); border-radius: 16px; padding: 14px; margin-bottom: 10px; backdrop-filter: blur(10px); }
+    .row { display: flex; align-items: center; gap: 12px; }
+    .num { width: 28px; height: 28px; border-radius: 9px; background: rgba(125,211,252,.15); color: var(--ac); font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .name { font-size: 15px; font-weight: 700; }
+    .meta { font-size: 12px; color: var(--mu); margin-top: 2px; }
+    .hw-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .hw-s { font-size: 15px; font-weight: 700; color: var(--ac); }
+    .hw-d { font-size: 11px; color: var(--pu); background: rgba(167,139,250,.15); padding: 3px 8px; border-radius: 8px; font-weight: 600; }
+    .hw-t { font-size: 14px; line-height: 1.4; }
+    .adm-box, .adm-in { display: none; }
+    body.adm .adm-box { display: block; }
+    body.adm .adm-in { display: inline-flex; }
+    input, textarea { width: 100%; background: rgba(9,13,30,.85); border: 1px solid var(--br); color: #fff; padding: 10px 12px; border-radius: 12px; font-size: 14px; margin-bottom: 8px; outline: none; }
+    .btn { width: 100%; background: linear-gradient(135deg,#38bdf8,#818cf8); color: #05070f; border: none; font-weight: 800; font-size: 14px; padding: 11px; border-radius: 12px; cursor: pointer; }
+    .del { background: rgba(248,113,113,.16); border: 1px solid rgba(248,113,113,.35); color: var(--err); font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 8px; cursor: pointer; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(3,6,15,.82); z-index: 50; align-items: center; justify-content: center; padding: 20px; }
+    .modal.on { display: flex; }
+    .m-box { width: 100%; max-width: 360px; background: #0f172a; border: 1px solid var(--br); border-radius: 20px; padding: 18px; }
+    .gdz { display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: var(--tx); }
+    .gdz-b { background: linear-gradient(135deg,#38bdf8,#818cf8); color: #05070f; font-weight: 700; font-size: 12px; padding: 8px 14px; border-radius: 12px; }
+    nav { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); width: calc(100% - 32px); max-width: 568px; background: rgba(12,18,36,.9); border: 1px solid var(--br); backdrop-filter: blur(14px); border-radius: 20px; display: flex; justify-content: space-around; padding: 8px; }
+    .nav-b { background: none; border: none; color: var(--mu); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; padding: 6px 14px; border-radius: 12px; cursor: pointer; }
+    .nav-b.on { color: #fff; background: rgba(125,211,252,.16); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="top">
+        <span class="badge">LUNARSPACE</span>
+        <button class="adm-btn" id="admBtn" onclick="openModal()">🔐 Админ</button>
+      </div>
+      <h1>LunarSpace</h1>
+      <div class="sub" id="status">Подключение...</div>
+    </div>
+    <div class="moon"></div>
+  </header>
+
+  <main>
+    <section id="sec-schedule" class="sec on">
+      <div class="days" id="days"></div>
+      <div class="card adm-box">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--ac)">+ Урок на <span id="admDay">ПН</span></div>
+        <input id="lName" placeholder="Предмет" />
+        <div style="display:flex;gap:8px"><input id="lTime" placeholder="Время" /><input id="lRoom" placeholder="Кабинет" /></div>
+        <button class="btn" onclick="addLesson()">Сохранить</button>
+      </div>
+      <div id="schList"></div>
+    </section>
+
+    <section id="sec-homework" class="sec">
+      <div class="card adm-box">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--ac)">+ Новое ДЗ</div>
+        <input id="hSubj" placeholder="Предмет" />
+        <input id="hDate" placeholder="На когда (например: На завтра)" />
+        <textarea id="hTask" rows="2" placeholder="Задание"></textarea>
+        <button class="btn" onclick="addHw()">Опубликовать</button>
+      </div>
+      <div id="hwList"></div>
+    </section>
+
+    <section id="sec-gdz" class="sec">
+      <div id="gdzList"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="m-box">
+      <h3 style="margin-bottom:10px">Вход админа</h3>
+      <div id="inBox">
+        <input id="aEmail" type="email" placeholder="Email из Supabase" />
+        <input id="aPass" type="password" placeholder="Пароль" />
+        <button class="btn" onclick="login()">Войти</button>
+      </div>
+      <div id="outBox" style="display:none">
+        <p style="font-size:13px;color:var(--mu);margin-bottom:10px">Режим админа активен.</p>
+        <button class="btn" style="background:var(--err);color:#fff" onclick="logout()">Выйти</button>
+      </div>
+      <button style="width:100%;background:none;border:none;color:var(--mu);padding:8px;margin-top:4px" onclick="closeModal()">Закрыть</button>
+    </div>
+  </div>
+
+  <nav>
+    <button class="nav-b on" onclick="tab('schedule',this)"><span>🛰️</span><span>Расписание</span></button>
+    <button class="nav-b" onclick="tab('homework',this)"><span>🪐</span><span>Домашка</span></button>
+    <button class="nav-b" onclick="tab('gdz',this)"><span>🚀</span><span>ГДЗ</span></button>
+  </nav>
+
+  <script type="module">
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+
+    // ВСТАВЬ СЮДА СВОИ ДАННЫЕ ИЗ SUPABASE
+    const SUPABASE_CONFIG = {
+      url: "https://igaeynuetfvxxetzgppa.supabase.co",
+      anonKey: "sb_publishable_r76uDUDTqdnD7UFMw5lqOg_tPeJTAhP"
+    };
+
+    const sb = createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey);
+    const DAYS = ["ПН", "ВТ", "СР", "ЧТ", "ПТ"];
+    const GDZ = [
+      { s: "Математика", a: "Виленкин, Жохов", u: "https://gdz.ru/" },
+      { s: "Русский язык", a: "Ладыженская, Баранов", u: "https://gdz.ru/" },
+      { s: "Английский язык", a: "Ваулина, Дули", u: "https://gdz.ru/" }
+    ];
+    let day = "ПН", lessons = [];
+
+    sb.auth.onAuthStateChange((_e, sess) => {
+      const ok = Boolean(sess?.user);
+      document.body.classList.toggle("adm", ok);
+      admBtn.textContent = ok ? "👑 Админ" : "🔐 Админ";
+      inBox.style.display = ok ? "none" : "block";
+      outBox.style.display = ok ? "block" : "none";
+      renderSch(); loadHw();
+    });
+
+    async function loadSch() {
+      const { data, error } = await sb.from("lessons").select("*").order("created_at", { ascending: true });
+      if (error) { status.textContent = "Ошибка ключей Supabase"; return; }
+      lessons = data || [];
+      status.textContent = "Онлайн • Supabase";
+      renderSch();
+    }
+
+    async function loadHw() {
+      const { data, error } = await sb.from("homework").select("*").order("created_at", { ascending: false });
+      if (error) { hwList.innerHTML = `<div class="card">Ошибка загрузки ДЗ</div>`; return; }
+      hwList.innerHTML = (data || []).length ? data.map(h => `
+        <div class="card">
+          <div class="hw-h">
+            <span class="hw-s">${h.subject}</span>
+            <div style="display:flex;gap:6px;align-items:center">
+              <span class="hw-d">${h.date}</span>
+              <button class="del adm-in" onclick="delHw(${h.id})">✕</button>
+            </div>
+          </div>
+          <div class="hw-t">${h.task}</div>
+        </div>
+      `).join("") : `<div class="card" style="color:var(--mu);text-align:center">Домашки пока нет</div>`;
+    }
+
+    function renderDays() {
+      admDay.textContent = day;
+      days.innerHTML = DAYS.map(d => `<button class="day ${d===day?"on":""}" onclick="setDay('${d}')">${d}</button>`).join("");
+    }
+
+    function renderSch() {
+      const list = lessons.filter(x => x.day === day);
+      schList.innerHTML = list.length ? list.map((x, i) => `
+        <div class="card row">
+          <div class="num">${i+1}</div>
+          <div style="flex:1"><div class="name">${x.name}</div><div class="meta">${x.time||""} ${x.room?"• "+x.room:""}</div></div>
+          <button class="del adm-in" onclick="delLesson(${x.id})">✕</button>
+        </div>
+      `).join("") : `<div class="card" style="color:var(--mu);text-align:center">Уроков на ${day} нет</div>`;
+    }
+
+    sb.channel("ls-live")
+      .on("postgres_changes", { event: "*", schema: "public", table: "lessons" }, loadSch)
+      .on("postgres_changes", { event: "*", schema: "public", table: "homework" }, loadHw)
+      .subscribe();
+
+    window.setDay = d => { day = d; renderDays(); renderSch(); };
+    window.tab = (n, el) => {
+      document.querySelectorAll(".sec").forEach(s => s.classList.remove("on"));
+      document.querySelectorAll(".nav-b").forEach(b => b.classList.remove("on"));
+      document.getElementById("sec-" + n).classList.add("on");
+      el.classList.add("on");
+    };
+    window.openModal = () => modal.classList.add("on");
+    window.closeModal = () => modal.classList.remove("on");
+    window.login = async () => {
+      const { error } = await sb.auth.signInWithPassword({ email: aEmail.value.trim(), password: aPass.value.trim() });
+      if (error) alert(error.message); else closeModal();
+    };
+    window.logout = async () => { await sb.auth.signOut(); closeModal(); };
+    window.addLesson = async () => {
+      if (!lName.value.trim()) return;
+      await sb.from("lessons").insert({ day, name: lName.value.trim(), time: lTime.value.trim(), room: lRoom.value.trim(), created_at: Date.now() });
+      lName.value = lTime.value = lRoom.value = "";
+      loadSch();
+    };
+    window.delLesson = async id => { await sb.from("lessons").delete().eq("id", id); loadSch(); };
+    window.addHw = async () => {
+      if (!hSubj.value.trim() || !hTask.value.trim()) return;
+      await sb.from("homework").insert({ subject: hSubj.value.trim(), date: hDate.value.trim() || "На завтра", task: hTask.value.trim(), created_at: Date.now() });
+      hSubj.value = hDate.value = hTask.value = "";
+      loadHw();
+    };
+    window.delHw = async id => { await sb.from("homework").delete().eq("id", id); loadHw(); };
+
+    gdzList.innerHTML = GDZ.map(g => `
+      <a class="card gdz" href="${g.u}" target="_blank" rel="noopener">
+        <div><div class="name">${g.s}</div><div class="meta">${g.a}</div></div>
+        <span class="gdz-b">Открыть</span>
+      </a>
+    `).join("");
+
+    renderDays(); loadSch(); loadHw();
+  </script>
+</body>
+</html>
